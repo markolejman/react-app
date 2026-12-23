@@ -4,28 +4,41 @@ type NewCategoryModalProps = {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (name: string) => void;
+  title?: string;
+  message?: string;
+  submitLabel?: string;
+  initialName?: string;
+  placeholder?: string;
 };
 
 export function NewCategoryModal({
   isOpen,
   onClose,
   onSubmit,
+  title = "New category",
+  message = "Enter a name for the new category.",
+  submitLabel = "Create",
+  initialName = "",
+  placeholder = "e.g. Work, Home",
 }: NewCategoryModalProps) {
   const titleId = useId();
   const inputId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    setName("");
+    setName(initialName);
     const previouslyFocused = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
 
     const focusTimer = window.setTimeout(() => {
       inputRef.current?.focus();
+      if (initialName) {
+        inputRef.current?.select();
+      }
     }, 0);
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -68,7 +81,7 @@ export function NewCategoryModal({
       document.removeEventListener("keydown", handleKeyDown);
       previouslyFocused?.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, initialName]);
 
   if (!isOpen) return null;
 
@@ -92,9 +105,9 @@ export function NewCategoryModal({
         onClick={(event) => event.stopPropagation()}
       >
         <h2 id={titleId} className="modal-title">
-          New category
+          {title}
         </h2>
-        <p className="modal-message">Enter a name for the new category.</p>
+        <p className="modal-message">{message}</p>
         <form onSubmit={handleSubmit} className="modal-form">
           <label htmlFor={inputId} className="visually-hidden">
             Category name
@@ -106,7 +119,7 @@ export function NewCategoryModal({
             onChange={(event) => setName(event.target.value)}
             type="text"
             autoComplete="off"
-            placeholder="e.g. Work, Home"
+            placeholder={placeholder}
           />
           <div className="modal-actions">
             <button
@@ -117,7 +130,7 @@ export function NewCategoryModal({
               Cancel
             </button>
             <button type="submit" className="btn" disabled={!name.trim()}>
-              Create
+              {submitLabel}
             </button>
           </div>
         </form>

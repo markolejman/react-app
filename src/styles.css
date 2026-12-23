@@ -110,6 +110,25 @@ body {
   cursor: not-allowed;
 }
 
+.new-item-form .btn,
+.todo-item .btn-danger,
+.modal-dialog .btn:not(.btn-secondary) {
+  background: var(--aetheria);
+  border-color: var(--aetheria);
+  color: var(--black);
+}
+
+.new-item-form .btn:hover,
+.new-item-form .btn:focus-visible,
+.todo-item .btn-danger:hover,
+.todo-item .btn-danger:focus-visible,
+.modal-dialog .btn:not(.btn-secondary):hover,
+.modal-dialog .btn:not(.btn-secondary):focus-visible {
+  background: color-mix(in srgb, var(--aetheria) 82%, var(--black));
+  border-color: color-mix(in srgb, var(--aetheria) 82%, var(--black));
+  color: var(--black);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -149,11 +168,44 @@ body {
   transition: background-color 99999s ease-out;
 }
 
-.header {
-  font-size: 1.5rem;
+.category-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  color: var(--black);
+}
+
+.header {
+  font-size: 1.5rem;
+  margin: 0;
+  min-width: 0;
+  color: color-mix(in srgb, var(--black) 62%, var(--aetheria));
+  overflow-wrap: anywhere;
+}
+
+.category-rename-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--aetheria);
+  cursor: pointer;
+  /* Optical center: the heading's letterforms sit slightly below the line-box center. */
+  transform: translateY(1px);
+}
+
+.category-rename-btn:hover,
+.category-rename-btn:focus-visible {
+  color: color-mix(in srgb, var(--black) 55%, var(--aetheria));
+  background: var(--fog);
+  outline: none;
 }
 
 .list {
@@ -215,9 +267,9 @@ body {
   justify-content: center;
   flex-shrink: 0;
   cursor: grab;
-  color: var(--aetheria);
-  width: 1.75rem;
-  height: 1.75rem;
+  color: color-mix(in srgb, var(--black) 38%, var(--aetheria));
+  width: 2rem;
+  height: 2rem;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -267,7 +319,7 @@ body {
 }
 
 .todo-ghost .drag-handle {
-  color: var(--aetheria);
+  color: color-mix(in srgb, var(--black) 38%, var(--aetheria));
   pointer-events: none;
 }
 
@@ -460,8 +512,9 @@ body {
 }
 
 .custom-checkbox svg {
-  width: 16px;
-  height: 16px;
+  width: 19px;
+  height: 19px;
+  color: var(--black);
 }
 
 .completed .custom-checkbox,

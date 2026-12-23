@@ -37,6 +37,17 @@ export function useTodos() {
     setActiveCategoryId(category.id);
   };
 
+  const renameCategory = (id: string, name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+
+    setCategories((prev) =>
+      prev.map((category) =>
+        category.id === id ? { ...category, name: trimmed } : category
+      )
+    );
+  };
+
   const deleteCategory = (id: string) => {
     if (categories.length <= 1) return;
 
@@ -119,6 +130,7 @@ export function useTodos() {
     activeTodos,
     canDeleteCategory: categories.length > 1,
     addCategory,
+    renameCategory,
     deleteCategory,
     reorderCategories,
     setActiveCategory,

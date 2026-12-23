@@ -3,6 +3,7 @@ import { AppFooter } from "./components/AppFooter";
 import { CategoryPills } from "./components/CategoryPills";
 import { ConfirmModal } from "./components/ConfirmModal";
 import { NewCategoryModal } from "./components/NewCategoryModal";
+import { PencilIcon } from "./components/icons";
 import { NewTodoForm } from "./components/NewTodoForm";
 import { TodoList } from "./components/TodoList";
 import { useTodos } from "./hooks/useTodos";
@@ -15,6 +16,7 @@ export default function App() {
     activeTodos,
     canDeleteCategory,
     addCategory,
+    renameCategory,
     deleteCategory,
     setActiveCategory,
     addTodo,
@@ -25,6 +27,7 @@ export default function App() {
   } = useTodos();
 
   const [isNewCategoryOpen, setIsNewCategoryOpen] = useState(false);
+  const [isRenameCategoryOpen, setIsRenameCategoryOpen] = useState(false);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   const pendingCategory = useMemo(
@@ -60,9 +63,19 @@ export default function App() {
             />
           }
         />
-        <h1 className="header">
-          {activeCategory ? `Todo List: ${activeCategory.name}` : "Todo List"}
-        </h1>
+        <div className="category-heading">
+          <h1 className="header">{activeCategory?.name ?? "General"}</h1>
+          {activeCategory && (
+            <button
+              type="button"
+              className="category-rename-btn"
+              aria-label={`Rename category ${activeCategory.name}`}
+              onClick={() => setIsRenameCategoryOpen(true)}
+            >
+              <PencilIcon />
+            </button>
+          )}
+        </div>
         <TodoList
           todos={activeTodos}
           toggleTodo={toggleTodo}
@@ -77,6 +90,19 @@ export default function App() {
         isOpen={isNewCategoryOpen}
         onClose={() => setIsNewCategoryOpen(false)}
         onSubmit={addCategory}
+      />
+
+      <NewCategoryModal
+        isOpen={isRenameCategoryOpen}
+        onClose={() => setIsRenameCategoryOpen(false)}
+        onSubmit={(name) => {
+          if (!activeCategoryId) return;
+          renameCategory(activeCategoryId, name);
+        }}
+        title="Rename category"
+        message="Enter a new name for this category."
+        submitLabel="Save"
+        initialName={activeCategory?.name ?? ""}
       />
 
       <ConfirmModal

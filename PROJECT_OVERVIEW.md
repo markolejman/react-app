@@ -10,7 +10,7 @@ En snabb, lokal todo-app med **kategorier**. Varje kategori har sin egen todo-li
 - Vite + React 19 + TypeScript (strict).
 - `index.html` innehåller en statisk första vy (kategorier + formulär + tom lista) och länkar CSS direkt, så sidan syns innan JavaScript är klart.
 - `src/main.tsx` monterar `<App />`.
-- `src/App.tsx` sätter ihop formulär, kategori-pills, lista, sidfot och modaler.
+- `src/App.tsx` sätter ihop formulär, kategori-pills, kategorirubrik med namnbyte, lista, sidfot och modaler.
 - `src/hooks/useTodos.ts` äger både kategori- och todo-state.
 - `src/lib/todo-storage.ts` läser och skriver `localStorage` defensivt, med migrering från den äldre nyckeln `ITEMS`.
 - `src/components/` innehåller UI-komponenterna.
@@ -26,10 +26,10 @@ En snabb, lokal todo-app med **kategorier**. Varje kategori har sin egen todo-li
   - Glacial `#D9DDE3`
   - Fog `#F2F3F5`
   - Alabaster `#FAFBFB`
-  - Black `#000000` (text + primära knappar)
+  - Black `#000000` (text)
 - Bakgrund: gradient med Alabaster / Fog / White Lilac.
 - Aktiv kategori-pill: White Lilac + Aetheria-kant.
-- Knappar: svart bakgrund, Alabaster-text. Sekundär: Alabaster med Glacial-kant.
+- Add-, Delete-, Create- och Save-knappar: Aetheria-bakgrund, svart text, samma form som tidigare. Sekundär/Cancel: Alabaster med Glacial-kant.
 - Input: Fog-bakgrund, Glacial-kant, Aetheria vid fokus.
 - Typsnitt: `system-ui, "Segoe UI", sans-serif`. Inga externa fonter.
 
@@ -37,7 +37,7 @@ En snabb, lokal todo-app med **kategorier**. Varje kategori har sin egen todo-li
 
 - Kategorier visas som **små pills ovanför todo-input**. Klicka på en pill för att visa den kategorins todos.
 - **Plus-knappen** öppnar en modal där du skriver kategorinamn och skapar kategorin.
-- Varje kategori har en egen todo-lista.
+- Varje kategori har en egen todo-lista. Rubriken visar bara kategorinamnet (diskret färg) plus en liten penna. Pennan öppnar en modal där namnet kan ändras och sparas.
 - Skapa todo (tomma eller whitespace-only värden ignoreras) i aktiv kategori.
 - Markera som klar / inte klar.
 - Ta bort todo.
@@ -55,7 +55,7 @@ En snabb, lokal todo-app med **kategorier**. Varje kategori har sin egen todo-li
 - Todo-id och kategori-id är UUID-strängar från `crypto.randomUUID()`.
 - Drag-and-drop använder `@dnd-kit/react` med `DragOverlay` för ghost-klon (samma UX-idé som Cletter section order, men utan Chevron-pilar).
 - Ikoner är små inline-SVG:er.
-- Bekräftelsemodal (`ConfirmModal`) och ny-kategori-modal (`NewCategoryModal`) med fokusfälla och Escape för att stänga.
+- Bekräftelsemodal (`ConfirmModal`) och kategori-namnmodal (`NewCategoryModal`) med fokusfälla och Escape för att stänga. Samma modal används för att skapa och byta namn på en kategori.
 
 ## Teknologistack
 
