@@ -87,6 +87,15 @@ export function useTodos() {
     );
   };
 
+  const updateTodo = (id: string, title: string) => {
+    const trimmed = title.trim();
+    if (!trimmed) return;
+
+    setTodos((prev) =>
+      prev.map((todo) => (todo.id === id ? { ...todo, title: trimmed } : todo))
+    );
+  };
+
   const deleteTodo = (id: string) => {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   };
@@ -136,6 +145,7 @@ export function useTodos() {
     setActiveCategory,
     addTodo,
     toggleTodo,
+    updateTodo,
     deleteTodo,
     reorderTodos,
     countTodosInCategory,

@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { CheckIcon, DragHandleIcon } from "./icons";
+import { CheckIcon, DragHandleIcon, PencilIcon } from "./icons";
 
 type TodoItemProps = {
   id: string;
@@ -10,6 +10,7 @@ type TodoItemProps = {
   handleRef?: Ref<HTMLButtonElement>;
   toggleTodo: (id: string, completed: boolean) => void;
   deleteTodo: (id: string) => void;
+  onEdit: (id: string) => void;
 };
 
 export function TodoItem({
@@ -21,6 +22,7 @@ export function TodoItem({
   handleRef,
   toggleTodo,
   deleteTodo,
+  onEdit,
 }: TodoItemProps) {
   return (
     <div
@@ -54,13 +56,23 @@ export function TodoItem({
           <span className="todo-title">{title}</span>
         </label>
       </div>
-      <button
-        type="button"
-        onClick={() => deleteTodo(id)}
-        className="btn btn-danger"
-      >
-        Delete
-      </button>
+      <div className="todo-actions">
+        <button
+          type="button"
+          className="todo-edit-btn"
+          aria-label={`Edit todo ${title}`}
+          onClick={() => onEdit(id)}
+        >
+          <PencilIcon />
+        </button>
+        <button
+          type="button"
+          onClick={() => deleteTodo(id)}
+          className="btn btn-danger"
+        >
+          Delete
+        </button>
+      </div>
     </div>
   );
 }

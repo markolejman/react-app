@@ -2,7 +2,7 @@
 
 ## Syfte
 
-En snabb, lokal todo-app med **kategorier**. Varje kategori har sin egen todo-lista (t.ex. Work, Home). Du kan lägga till uppgifter, markera dem som klara, ta bort dem och ändra ordning. Allt sparas i `localStorage`.
+En snabb, lokal todo-app med **kategorier**. Varje kategori har sin egen todo-lista (t.ex. Work, Home). Du kan lägga till uppgifter, ändra texten, markera dem som klara, ta bort dem och ändra ordning. Allt sparas i `localStorage`.
 
 ## Arkitektur
 
@@ -39,6 +39,7 @@ En snabb, lokal todo-app med **kategorier**. Varje kategori har sin egen todo-li
 - **Plus-knappen** öppnar en modal där du skriver kategorinamn och skapar kategorin.
 - Varje kategori har en egen todo-lista. Rubriken visar bara kategorinamnet (diskret färg) plus en liten penna. Pennan öppnar en modal där namnet kan ändras och sparas.
 - Skapa todo (tomma eller whitespace-only värden ignoreras) i aktiv kategori.
+- Ändra todo-text via pennan bredvid Delete. Pennan öppnar en modal där texten kan sparas. Tom eller whitespace-only text sparas inte.
 - Markera som klar / inte klar.
 - Ta bort todo.
 - Dra för att ändra ordning på **todos** (grip-handle, ghost-overlay à la Cletter CV Studio — utan upp/ner-pilar).
@@ -55,7 +56,7 @@ En snabb, lokal todo-app med **kategorier**. Varje kategori har sin egen todo-li
 - Todo-id och kategori-id är UUID-strängar från `crypto.randomUUID()`.
 - Drag-and-drop använder `@dnd-kit/react` med `DragOverlay` för ghost-klon (samma UX-idé som Cletter section order, men utan Chevron-pilar).
 - Ikoner är små inline-SVG:er.
-- Bekräftelsemodal (`ConfirmModal`) och kategori-namnmodal (`NewCategoryModal`) med fokusfälla och Escape för att stänga. Samma modal används för att skapa och byta namn på en kategori.
+- Bekräftelsemodal (`ConfirmModal`) och textmodal (`NewCategoryModal`) med fokusfälla och Escape för att stänga. Samma modal används för att skapa kategori, byta kategorinamn och ändra todo-text.
 
 ## Teknologistack
 

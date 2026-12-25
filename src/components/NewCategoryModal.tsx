@@ -9,6 +9,7 @@ type NewCategoryModalProps = {
   submitLabel?: string;
   initialName?: string;
   placeholder?: string;
+  inputLabel?: string;
 };
 
 export function NewCategoryModal({
@@ -20,6 +21,7 @@ export function NewCategoryModal({
   submitLabel = "Create",
   initialName = "",
   placeholder = "e.g. Work, Home",
+  inputLabel = "Category name",
 }: NewCategoryModalProps) {
   const titleId = useId();
   const inputId = useId();
@@ -110,7 +112,7 @@ export function NewCategoryModal({
         <p className="modal-message">{message}</p>
         <form onSubmit={handleSubmit} className="modal-form">
           <label htmlFor={inputId} className="visually-hidden">
-            Category name
+            {inputLabel}
           </label>
           <input
             ref={inputRef}

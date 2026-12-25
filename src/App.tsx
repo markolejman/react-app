@@ -21,6 +21,7 @@ export default function App() {
     setActiveCategory,
     addTodo,
     toggleTodo,
+    updateTodo,
     deleteTodo,
     reorderTodos,
     countTodosInCategory,
@@ -29,6 +30,7 @@ export default function App() {
   const [isNewCategoryOpen, setIsNewCategoryOpen] = useState(false);
   const [isRenameCategoryOpen, setIsRenameCategoryOpen] = useState(false);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [pendingEditId, setPendingEditId] = useState<string | null>(null);
 
   const pendingCategory = useMemo(
     () => categories.find((category) => category.id === pendingDeleteId) ?? null,
@@ -38,6 +40,11 @@ export default function App() {
   const pendingTodoCount = pendingDeleteId
     ? countTodosInCategory(pendingDeleteId)
     : 0;
+
+  const pendingEditTodo = useMemo(
+    () => activeTodos.find((todo) => todo.id === pendingEditId) ?? null,
+    [activeTodos, pendingEditId]
+  );
 
   const modalMessage = pendingCategory
     ? pendingTodoCount === 0
@@ -80,6 +87,7 @@ export default function App() {
           todos={activeTodos}
           toggleTodo={toggleTodo}
           deleteTodo={deleteTodo}
+          onEdit={setPendingEditId}
           onReorder={reorderTodos}
         />
       </main>
@@ -103,6 +111,21 @@ export default function App() {
         message="Enter a new name for this category."
         submitLabel="Save"
         initialName={activeCategory?.name ?? ""}
+      />
+
+      <NewCategoryModal
+        isOpen={pendingEditTodo !== null}
+        onClose={() => setPendingEditId(null)}
+        onSubmit={(title) => {
+          if (!pendingEditId) return;
+          updateTodo(pendingEditId, title);
+        }}
+        title="Edit todo"
+        message="Change the todo text."
+        submitLabel="Save"
+        initialName={pendingEditTodo?.title ?? ""}
+        placeholder="Todo text"
+        inputLabel="Todo text"
       />
 
       <ConfirmModal

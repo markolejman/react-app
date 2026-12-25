@@ -261,6 +261,40 @@ body {
   word-break: break-word;
 }
 
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.todo-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: color-mix(in srgb, var(--black) 38%, var(--aetheria));
+  cursor: pointer;
+}
+
+.todo-edit-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.todo-edit-btn:hover,
+.todo-edit-btn:focus-visible {
+  color: var(--black);
+  background: var(--fog);
+  outline: none;
+}
+
 .drag-handle {
   display: inline-flex;
   align-items: center;

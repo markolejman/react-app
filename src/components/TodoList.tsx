@@ -8,6 +8,7 @@ type TodoListProps = {
   todos: Todo[];
   toggleTodo: (id: string, completed: boolean) => void;
   deleteTodo: (id: string) => void;
+  onEdit: (id: string) => void;
   onReorder: (todos: Todo[]) => void;
 };
 
@@ -17,6 +18,7 @@ type SortableTodoProps = {
   isJustMoved: boolean;
   toggleTodo: (id: string, completed: boolean) => void;
   deleteTodo: (id: string) => void;
+  onEdit: (id: string) => void;
 };
 
 function SortableTodo({
@@ -25,6 +27,7 @@ function SortableTodo({
   isJustMoved,
   toggleTodo,
   deleteTodo,
+  onEdit,
 }: SortableTodoProps) {
   const { ref, handleRef, isDragging } = useSortable({
     id: todo.id,
@@ -44,6 +47,7 @@ function SortableTodo({
         handleRef={handleRef}
         toggleTodo={toggleTodo}
         deleteTodo={deleteTodo}
+        onEdit={onEdit}
       />
     </li>
   );
@@ -53,6 +57,7 @@ export function TodoList({
   todos,
   toggleTodo,
   deleteTodo,
+  onEdit,
   onReorder,
 }: TodoListProps) {
   const [justMovedId, setJustMovedId] = useState<string | null>(null);
@@ -104,6 +109,7 @@ export function TodoList({
             isJustMoved={todo.id === justMovedId}
             toggleTodo={toggleTodo}
             deleteTodo={deleteTodo}
+            onEdit={onEdit}
           />
         ))}
       </ul>
