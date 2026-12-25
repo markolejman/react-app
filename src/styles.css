@@ -195,15 +195,20 @@ body {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--aetheria);
+  color: color-mix(in srgb, var(--black) 19%, var(--aetheria));
   cursor: pointer;
   /* Optical center: the heading's letterforms sit slightly below the line-box center. */
   transform: translateY(1px);
 }
 
+.category-rename-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
 .category-rename-btn:hover,
 .category-rename-btn:focus-visible {
-  color: color-mix(in srgb, var(--black) 55%, var(--aetheria));
+  color: var(--black);
   background: var(--fog);
   outline: none;
 }
@@ -279,7 +284,7 @@ body {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: color-mix(in srgb, var(--black) 38%, var(--aetheria));
+  color: color-mix(in srgb, var(--black) 19%, var(--aetheria));
   cursor: pointer;
 }
 
